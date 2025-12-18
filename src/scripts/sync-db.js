@@ -1,6 +1,12 @@
 require("dotenv").config()
 const { sequelize } = require("../models")
 
+
+// sync()	                ==  crea tablas si no existen
+// sync({ force: true })	==  borra y recrea
+// sync({ alter: true })	==  altera tablas
+// sync({ alter: false })	==  solo crea faltantes
+
 async function syncDatabase() {
     try {
         await sequelize.authenticate()
