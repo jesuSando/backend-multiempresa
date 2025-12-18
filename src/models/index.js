@@ -1,33 +1,20 @@
 const sequelize = require("../config/database")
 
-const User = require("./User")
-const Company = require("./Company")
-const Role = require("./Role")
-const Permission = require("./Permission")
-const CompanyUser = require("./CompanyUser")
-const RolePermission = require("./RolePermission")
-const ActivityLog = require("./ActivityLog")
-const Notification = require("./Notification")
+const User = require("./user.model")
+const Company = require("./company.model")
+const Role = require("./role.model")
+const Permission = require("./permission.model")
+const CompanyUser = require("./companyUser.model")
+const RolePermission = require("./rolePermission.model")
+const ActivityLog = require("./activityLog.model")
+const Notification = require("./notification.model")
 
-// =========================
-// RELACIONES
-// =========================
-
-// User <-> Company (con rol)
-User.belongsToMany(Company, {
-    through: CompanyUser,
-    foreignKey: "user_id"
-})
-
-Company.belongsToMany(User, {
-    through: CompanyUser,
-    foreignKey: "company_id"
-})
+User.belongsToMany(Company, { through: CompanyUser, foreignKey: "user_id" })
+Company.belongsToMany(User, { through: CompanyUser, foreignKey: "company_id" })
 
 Role.hasMany(CompanyUser, { foreignKey: "role_id" })
 CompanyUser.belongsTo(Role, { foreignKey: "role_id" })
 
-// Roles <-> Permissions
 Role.belongsToMany(Permission, {
     through: RolePermission,
     foreignKey: "role_id"
@@ -38,7 +25,6 @@ Permission.belongsToMany(Role, {
     foreignKey: "permission_id"
 })
 
-// Activity / Notifications
 User.hasMany(ActivityLog, { foreignKey: "user_id" })
 Company.hasMany(ActivityLog, { foreignKey: "company_id" })
 
