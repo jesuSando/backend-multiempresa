@@ -1,4 +1,16 @@
 {
+  "name": "backend-multiempresa",
+  "version": "1.0.0",
+  "description": "Backend base multiempresa con roles y permisos",
+  "main": "src/server.js",
+  "license": "ISC",
+  "author": "",
+  "keywords": [],
+  "scripts": {
+    "dev": "nodemon server.js",
+    "start": "node server.js",
+    "db:sync": "node src/scripts/sync-db.js"
+  },
   "dependencies": {
     "bcrypt": "^6.0.0",
     "dotenv": "^17.2.3",
