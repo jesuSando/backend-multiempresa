@@ -9,27 +9,25 @@ const RolePermission = require("./rolePermission.model")
 const ActivityLog = require("./activityLog.model")
 const Notification = require("./notification.model")
 
-User.belongsToMany(Company, { through: CompanyUser, foreignKey: "user_id" })
-Company.belongsToMany(User, { through: CompanyUser, foreignKey: "company_id" })
+User.belongsToMany(Company, {
+    through: CompanyUser,
+    foreignKey: "user_id",
+    otherKey: "company_id"
+})
+Company.belongsToMany(User, {
+    through: CompanyUser,
+    foreignKey: "company_id",
+    otherKey: "user_id"
+})
 
-Role.hasMany(CompanyUser, { foreignKey: "role_id" })
+User.hasMany(CompanyUser, { foreignKey: "user_id" })
+CompanyUser.belongsTo(User, { foreignKey: "user_id" })
+
+Company.hasMany(CompanyUser, { foreignKey: "company_id" })
+CompanyUser.belongsTo(Company, { foreignKey: "company_id" })
+
 CompanyUser.belongsTo(Role, { foreignKey: "role_id" })
-
-Role.belongsToMany(Permission, {
-    through: RolePermission,
-    foreignKey: "role_id"
-})
-
-Permission.belongsToMany(Role, {
-    through: RolePermission,
-    foreignKey: "permission_id"
-})
-
-User.hasMany(ActivityLog, { foreignKey: "user_id" })
-Company.hasMany(ActivityLog, { foreignKey: "company_id" })
-
-User.hasMany(Notification, { foreignKey: "user_id" })
-Company.hasMany(Notification, { foreignKey: "company_id" })
+Role.hasMany(CompanyUser, { foreignKey: "role_id" })
 
 module.exports = {
     sequelize,

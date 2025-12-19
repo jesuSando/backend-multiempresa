@@ -31,7 +31,7 @@ app.get("/health", (req, res) => {
     })
 })
 
-// app.use("/api/auth", require("./routes/auth.routes"))
+app.use("/api", require("./routes"))
 
 app.use((req, res) => {
     res.status(404).json({
